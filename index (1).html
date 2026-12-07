@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لغة جافا سكريبت والتفاعل في صفحات الويب</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="hero">
+    <h1>لغة جافا سكريبت (JavaScript) والتفاعل في صفحات الويب</h1>
+    <p>اسم الطالب: عصمت هاشم حسن</p>
+    <p>الرقم الجامعي: 2504226</p>
+    <div class="controls">
+      <button id="welcomeBtn" type="button">اضغط للترحيب</button>
+      <button id="themeBtn" type="button">تغيير لون الخلفية</button>
+      <button id="toggleBtn" type="button">إخفاء قسم النصائح</button>
+    </div>
+    <p id="welcomeMsg" class="welcome" aria-live="polite"></p>
+  </header>
+
+  <main>
+
+  <img class="cover-img" src="javascript-roles.png" alt="رسم يوضح أدوار HTML وCSS وJavaScript في صفحة الويب">
+
+  <section class="card">
+  <h2>المقدمة</h2>
+  <p>تتكوّن صفحات الويب من ثلاث لغات أساسية تعمل معاً: لغة <strong>HTML</strong> التي تحدد هيكل الصفحة ومحتواها، ولغة <strong>CSS</strong> التي تتحكم في شكلها وألوانها وخطوطها، ولغة <strong>جافا سكريبت (JavaScript)</strong> التي تمنح الصفحة سلوكها وحركتها. فبدون جافا سكريبت تبقى الصفحة مجرد نص وصور ثابتة لا تتغير، أما معها فتصبح قادرة على التجاوب مع المستخدم لحظة بلحظة.</p>
+  <p>ظهرت جافا سكريبت عام 1995 على يد المبرمج برندان آيك (Brendan Eich) داخل متصفح نتسكيب، وصارت اليوم معياراً دولياً تحدده منظمة ECMA International تحت اسم <strong>ECMAScript</strong>، وتدعمها جميع المتصفحات الحديثة دون الحاجة إلى تثبيت أي برنامج إضافي. وتكمن أهميتها في أنها اللغة الوحيدة تقريباً التي تعمل مباشرة داخل المتصفح، ولذلك يتعلمها كل من يريد العمل في تطوير الويب.</p>
+
+</section>
+
+  <section class="card">
+  <h2>عرض الموضوع</h2>
+
+  <h3>1. ما المقصود بالتفاعل في صفحات الويب؟</h3>
+  <p>التفاعل هو قدرة الصفحة على الاستجابة لما يفعله المستخدم دون الحاجة إلى إعادة تحميلها من الخادم. أمثلة ذلك: ظهور قائمة عند الضغط على زر، أو التحقق من صحة البريد الإلكتروني أثناء كتابته، أو تحديث عدد المنتجات في سلة المشتريات فوراً، أو تبديل الصفحة بين الوضع الفاتح والداكن.</p>
+
+  <h3>2. كيف تعمل جافا سكريبت داخل المتصفح؟</h3>
+  <p>عندما يحمّل المتصفح صفحة HTML، يبني في الذاكرة تمثيلاً شجرياً لعناصرها يسمى <strong>نموذج كائن المستند (DOM)</strong>. تستطيع جافا سكريبت قراءة هذه الشجرة وتعديلها، فتغيّر النصوص والألوان وتضيف عناصر أو تحذفها، ويعكس المتصفح هذه التغييرات على الشاشة فوراً. ولربط الشيفرة بالصفحة نضيف الوسم <code>script</code>:</p>
+  <pre dir="ltr">&lt;script src="app.js"&gt;&lt;/script&gt;</pre>
+
+  <h3>3. الأحداث (Events)</h3>
+  <p>الحدث هو أي شيء يحصل في الصفحة، مثل النقر بالفأرة أو الضغط على لوحة المفاتيح أو إرسال نموذج. تعتمد جافا سكريبت على مبدأ <strong>الاستماع للأحداث</strong>: نحدد عنصراً ونقول له ماذا يفعل عند وقوع حدث معين. هذا هو أساس التفاعل.</p>
+
+  <h3>4. مثال مبسط: زر يغيّر نص الصفحة</h3>
+  <pre dir="ltr">&lt;p id="msg"&gt;Welcome&lt;/p&gt;
+&lt;button id="btn"&gt;Click me&lt;/button&gt;
+
+&lt;script&gt;
+  const btn = document.getElementById("btn");
+  const msg = document.getElementById("msg");
+
+  btn.addEventListener("click", function () {
+    msg.textContent = "Button clicked!";
+    msg.style.color = "green";
+  });
+&lt;/script&gt;</pre>
+  <p>السطران الأولان يحصلان على عنصري الزر والفقرة بواسطة الرقم المعرّف (id). ثم تضيف الدالة <code>addEventListener</code> مستمعاً لحدث النقر (click)، وعند وقوعه ينفذ المتصفح الدالة فيتغير نص الفقرة ولونها دون تحميل جديد للصفحة.</p>
+
+  <h3>5. مثال: التحقق من حقل في نموذج</h3>
+  <pre dir="ltr">const input = document.getElementById("email");
+const hint = document.getElementById("hint");
+
+input.addEventListener("input", () =&gt; {
+  if (input.value.includes("@")) {
+    hint.textContent = "Valid email";
+  } else {
+    hint.textContent = "Email must contain @";
+  }
+});</pre>
+  <p>هنا يعمل الحدث <code>input</code> مع كل حرف يكتبه المستخدم، فيحصل على رد فعل فوري. هذا التحقق المسبق يوفر وقت المستخدم ويخفف الحمل عن الخادم.</p>
+
+  <h3>6. الأساسيات التي يحتاجها المبتدئ</h3>
+  <ul>
+    <li><strong>المتغيرات:</strong> أماكن لتخزين القيم، وتُعرّف بـ let وconst.</li>
+    <li><strong>الدوال:</strong> كتل شيفرة قابلة لإعادة الاستخدام.</li>
+    <li><strong>الشروط:</strong> مثل if وelse لاتخاذ قرارات حسب الحالة.</li>
+    <li><strong>الحلقات:</strong> مثل for لتكرار تنفيذ شيفرة عدة مرات.</li>
+    <li><strong>المصفوفات والكائنات:</strong> لتنظيم مجموعات البيانات.</li>
+  </ul>
+
+  <h3>7. المقارنة بين HTML وCSS وجافا سكريبت</h3>
+  <div class="table-wrap">
+  <table>
+    <tr>
+      <th>اللغة</th>
+      <th>الدور</th>
+      <th>مثال</th>
+    </tr>
+    <tr>
+      <td>HTML</td>
+      <td>يحدد ماذا يوجد في الصفحة</td>
+      <td>العناوين والفقرات والأزرار</td>
+    </tr>
+    <tr>
+      <td>CSS</td>
+      <td>يحدد كيف تبدو الصفحة</td>
+      <td>الألوان والخطوط والتخطيط</td>
+    </tr>
+    <tr>
+      <td>JavaScript</td>
+      <td>يحدد ماذا يحدث عندما يتفاعل المستخدم</td>
+      <td>النقر والتحقق من النماذج وتحديث المحتوى</td>
+    </tr>
+  </table>
+  </div>
+
+  <div id="tipsSection">
+  <h3>8. نصائح عند الكتابة</h3>
+  <ul>
+    <li>استخدم أسماء واضحة للمتغيرات والدوال.</li>
+    <li>افتح أدوات المطور في المتصفح (Console) لرؤية الأخطاء وتجربة الشيفرة.</li>
+    <li>لا تعتمد على جافا سكريبت وحدها للتحقق من البيانات المهمة، فلا بد من التحقق في الخادم أيضاً لأن المستخدم يستطيع تعطيلها.</li>
+  </ul>
+  </div>
+
+  <h3>الخاتمة</h3>
+  <p>جافا سكريبت هي المحرك الذي يحوّل صفحات الويب من وثائق ثابتة إلى تطبيقات حية تتجاوب مع المستخدم. ومن خلال فهم مفاهيم DOM والأحداث والدوال، يستطيع المبتدئ بناء صفحات تفاعلية بسيطة، ثم التدرج إلى مشاريع أكبر في منصات التعلم والتجارة الإلكترونية وغيرها.</p>
+
+  </section>
+
+  <section class="card">
+  <h2>المراجع</h2>
+  <ul>
+    <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank">MDN Web Docs: JavaScript</a></li>
+    <li><a href="https://javascript.info" target="_blank">The Modern JavaScript Tutorial</a></li>
+    <li><a href="https://www.w3schools.com/js/" target="_blank">W3Schools: JavaScript Tutorial</a></li>
+    <li><a href="https://ecma-international.org" target="_blank">ECMA International: ECMAScript Language Specification</a></li>
+  </ul>
+
+  </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
